@@ -4,47 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rittu Maria Soney - Portfolio</title>
-    <!--Link to external CSS file -->
     <link rel="stylesheet" href="style.css"> 
 </head>
 <body>
 
-    <!-- 🌟 NAVBAR - Fixed and Scrolling Effect -->
+    <!-- NAVBAR - Fixed and Scrolling Effect -->
     <nav class="custom-header">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <a href="index.html" class="nav-link" style="font-size: 32px; font-weight: 800;">Rittu Soney.</a>
-        <ul style="display: flex; gap: 1rem;">
-        <li><a href="index.html" class="nav-link" >Home</a></li>
+      <div class="nav-inner">
+        <a href="index.html" class="nav-link nav-brand">Rittu Soney.</a>
+        <ul>
+        <li><a href="index.html" class="nav-link">Home</a></li>
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a class="nav-link" href="certificates.html"> Certificate</a></li>
+        <li><a href="#beyond" class="nav-link">Beyond Code</a></li>
         <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </div>
   </nav>
 
-    <!-- 1. 🖼️ HERO SECTION (Full-Height Background Image) -->
+    <!-- 1. HERO SECTION (Full-Height Background Image) -->
     <header id="home" class="hero-bg">
-        <div style="position:absolute; top: 0; right: 0; bottom: 0; left: 0; background-color: black; opacity: 0.6;"></div>
+        <div class="hero-overlay"></div>
         <div class="idk">
             <p style="color:white; font-size: 1.125rem;line-height: 1.75rem; font-weight: 300; letter-spacing: 0.1em;text-transform: uppercase;"><span id="typing1">Hello !!!</span></p>
             <h1  class="text1"><span id="typing2"></span></h1>
             <p style="font-size: 1.5rem; line-height: 2rem; font-weight: 500; color: rgb(69, 190, 241);">A Passionate C S Student</p>
-            <div style="padding-top: 1.5rem;">
+            <div class="hero-buttons">
                 <a href="#projects" class="button1">
-                    <svg class="button-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                    </svg>Explore My Work
+                    <svg class="button-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>Explore My Work
+                </a>
+                <div class="hero-buttons-secondary">
+                <a href="certificates.html" class="button1 button-outline">
+                    <svg class="button-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>Certificates
+                </a>
+                <!-- Replace YOUR_FILE_ID with the Google Drive file ID of your resume -->
+                <a href="https://drive.google.com/file/d/1chUM3sQaw6PtmdiCEaCnxnV3E1G0ppz1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="button1 button-outline">
+                    <svg class="button-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"></path></svg>Download CV
+                </a>
+                </div>
+            </div>
+            <div class="hero-socials">
+                <a href="https://github.com/RittuSoney" class="icon-container" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.803 8.216 11.319.6.111.828-.262.828-.584 0-.291-.015-1.05-.015-2.059-3.338.724-4.042-1.61-4.042-1.61-.545-1.385-1.332-1.755-1.332-1.755-1.089-.745.083-.73.083-.73 1.205.084 1.838 1.238 1.838 1.238 1.07 1.835 2.809 1.305 3.496.998.108-.77.42-1.304.762-1.603-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.469-2.384 1.236-3.224-.124-.302-.535-1.523.117-3.176 0 0 1.008-.323 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.045.138 3.003.404 2.29-1.553 3.297-1.23 3.297-1.23.652 1.653.24 2.874.118 3.176.766.84 1.235 1.914 1.235 3.224 0 4.61-2.805 5.625-5.474 5.923.43.372.823 1.102.823 2.222 0 1.604-.015 2.896-.015 3.286 0 .324.225.7.834.583C20.562 21.802 24 17.301 24 12c0-6.627-5.373-12-12-12z"></path></svg>
+                </a>
+                <a href="https://in.linkedin.com/in/rittusoney" class="icon-container" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <a href="mailto:rittumariasoney@gmail.com" class="icon-container" aria-label="Email">
+                    <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- 2. 👤 ABOUT ME SECTION -->
+    <!-- 2. ABOUT ME SECTION -->
     <section id="about" class="about-section">
         <div class="aboutGrid-container">
             
-            <!-- Left: Image Placeholder (Replace with your actual photo) -->
+            <!-- Left: Image Placeholder -->
             <div class="aboutImg">
                 <img src="images/Profile/profile2.jpg" alt="Professional Photo" class="about-item">
             </div>
@@ -55,7 +72,7 @@
                 <p style="font-size: 1.25rem; line-height: 1.75rem; font-weight: 250; color: rgb(121, 117, 117);">
                     I am a Computer Science student passionate about AI, innovation, and building solutions that matter. I believe in learning by doing, solving real problems, and continuously evolving with technology.
                 </p>
-                <a href="#" class="readMore" id="readMoreBtn">Read More..</a>
+                <a href="#" class="readMore" id="readMoreBtn">Read More...</a>
                 <p id="extraText" style="display:none; font-size: 1.25rem; line-height: 1.75rem; font-weight: 250; color: rgb(121, 117, 117);">
                     Residing at Kochi, Ernakulam, I am pursuing my degree and postgraduate degree in Integrated MSc CS(AI and ML) from Bharata Mata College, Thrikkakara. Throughout my academic journey, I have focused on mastering technologies to deploy robust solutions. I love creating experiences that combine innovation with purpose. I am actively seeking opportunities to contribute my skills to challenging industry projects.
                 </p>
@@ -71,45 +88,63 @@
           
             <!-- Project Grid -->
             <div class="project-grid">
-                <!-- Project Item 1 -->
-                <div class="project-item">
-                    <a href="#home" class="nav-link"><img src="https://placehold.co/400x370/34495e/FFFFFF?text=Portfolio(HTML,CSS,JS)" alt="Project 1">
-                    <div class="project-overlay">
-                        <span style="font-size: 1.5rem;line-height: 2rem;">Portfolio(HTML+CSS+JS)</span>
-                    </div>
-                    </a>
-                </div>
-                <!-- Project Item 2 -->
-                <div class="project-item">
-                    <a href="https://github.com/RittuSoney/SeatScout"><img src="https://placehold.co/400x370/1abc9c/FFFFFF?text=SeatScout" alt="Project 2">
-                    <div class="project-overlay">
-                        <span style="font-size: 1.5rem;line-height: 2rem;">SeatScout</span>
-                    </div>
-                    </a>
-                </div>
-                <!-- Project Item 3 -->
-                <div class="project-item">
-                    <img src="https://placehold.co/400x370/9b59b6/FFFFFF?text=LawBasedWebApp" alt="Project 3">
-                    <div class="project-overlay">
-                        <span style="font-size: 1.5rem;line-height: 2rem;">Law Based Web App</span>
-                    </div>
-                </div>
+                <!--<article class="project-card">
+                    <span class="project-kicker">01</span>
+                    <h3>Portfolio Website</h3>
+                    <p>The site you're on right now: a fully responsive personal portfolio built from scratch.</p>
+                    <ul class="project-tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                    <a href="#home" class="project-link">You're looking at it &uarr;</a>
+                </article>-->
+                <article class="project-card">
+                    <span class="project-kicker">01</span>
+                    <h3>SeatScout</h3>
+                    <p>SeatScout is a lightweight web application designed to automate the exam seating process. It allows administrators to bulk-upload sanitized seating data via CSV and provides students with an instant, real-time search portal to locate their exact Exam Hall, Block, and Seat Number using only their Register Number.</p>
+                    <a href="https://github.com/RittuSoney/SeatScout" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
+                </article>
+                <article class="project-card">
+                    <span class="project-kicker">02</span>
+                    <h3>Law Based Web App</h3>
+                    <p>LegalBot India is an AI web application that translates complex Indian legal texts into accessible, plain-English summaries. Built on a highly scalable Hybrid RAG architecture, it allows citizens to search for relevant laws using natural language without the risk of AI hallucination.</p>
+                    <a href="https://github.com/RittuSoney/LegalBotIndia" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
+                </article>
+                <article class="project-card">
+                    <span class="project-kicker">03</span>
+                    <h3>AgriAssist AI</h3>
+                    <p>AgriAssist AI is a full-stack web application designed to act as a digital plant health scanner. By uploading a clear image of a plant leaf, the application leverages a Deep Learning model to instantly diagnose crop diseases and provide a confidence score.</p>
+                    <a href="https://github.com/RittuSoney/AgriAssist" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub &rarr;</a>
+                </article>
             </div>
         </div>
     </section>
 
-        <!-- 6. 📂 Certificate Section -->
-    <section style="padding-top: 6rem; padding-bottom: 6rem;background-color: rgb(192, 203, 228); text-align:center;">
-            <a href="certificates.html" class="certificate-link">Certificates</a>
-    </section>
+    <!-- 5b. BEYOND CODE -->
+    <section id="beyond" class="beyond-section">
+        <div class="PContainer beyond-container">
+            <h2 class="APHeading">Beyond Code<span style="color: rgb(69, 190, 241);">.</span></h2>
+            <!--<p class="beyond-intro">Away from the keyboard, I spend my time behind a microphone. A short line about what these activities mean to you.</p>
 
-        <!-- 7.  DOWNLOAD CV -->
-    <section style="padding-top: 6rem; padding-bottom: 6rem;background-color: rgb(105, 112, 128); text-align:center;">
-        <a href="images/Resume.pdf" class="button1" style="background-color: rgb(17, 24, 39);">
-            <svg class="button-icon" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-            </svg>Download CV
-        </a>
+            <div class="beyond-roles">
+                <div class="beyond-role">
+                    <h3>Anchoring</h3>
+                    <p>Hosted [events] at [college]. Mention audience size, what you enjoyed, what you learned.</p>
+                </div>
+                <div class="beyond-role">
+                    <h3>College Radio</h3>
+                    <p>[Your role] at [Radio name]: shows, scripts, interviews. Add numbers if you have them.</p>
+                </div>
+            </div>-->
+
+            <!-- Collage: first image is the large one. Extra images just flow into the grid. Replace the placehold.co links with your own photos, e.g. images/Beyond/anchoring1.jpg -->
+            <div class="collage">
+                <figure class="collage-main"><img src="images/Profile/anchoring.jpeg" alt="Anchoring at college events"><figcaption>Anchoring</figcaption></figure>
+                <figure><img src="images/Profile/radio.jpeg" alt="At the college radio studio"><figcaption>College Radio</figcaption></figure>
+                <figure class="collage-main"><img src="images/Profile/outreach.jpeg" alt="Outreach from Campus"><figcaption>AI Outreach</figcaption></figure>
+                <figure class="collage-main"><img src="images/Profile/codeconnect.jpeg" alt="Code-Connect [Coding Club]"><figcaption>Code-Connect [Coding Club]</figcaption></figure>
+                <figure><img src="images/Profile/gdgc.jpeg" alt="GDG on Campus"><figcaption>GDG on Campus</figcaption></figure>
+            </div>
+            <!-- Optional: link a recorded show or clip
+            <p style="text-align:center;margin-top:2rem;"><a href="YOUR_AUDIO_LINK" target="_blank" rel="noopener noreferrer" class="button1">Listen to a show</a></p> -->
+        </div>
     </section>
 
         <!-- 8. 🗣️ CONTACT / CTA BANNER -->

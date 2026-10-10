@@ -1,73 +1,105 @@
- <!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0x" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Certificate - Rittu Soney</title>
   <!-- Link to external CSS file -->
     <link rel="stylesheet" href="style.css"> 
 </head>
-<body style="background-color: rgb(17, 24, 39); color: #6f7070;;" >
+<body>
 
   <!-- 🌟 NAVBAR - Fixed and Scrolling Effect -->
-  <nav class="custom-header1" style="background:rgba(83, 81, 81, 0.466);box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <a href="index.html" class="nav-link" style="font-size: 32px; font-weight: 800;">Rittu Soney.</a>
-        <ul style="display: flex; gap: 1rem;">
-        <li><a href="index.html" class="nav-link" >Home</a></li>
-        <li style="color: white;">»</li>
-        <li><a class="nav-link" href="certificates.html"> Certificate</a></li>
+  <nav class="custom-header1">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-link nav-brand">MyName.</a>
+        <ul>
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li class="sep">»</li>
+        <li><a class="nav-link" href="certificates.html">Certificate</a></li>
         </ul>
       </div>
   </nav>
 <!-- Main Body -->
  <section id="certificate">
-        
-            <h2 class="APHeading" >My Certificates<span style="color: rgb(69, 190, 241);">.</span></h2>
-            
-            <div id="cert-grid">
-                </div>
-        
-    </section>
+    <h2 class="APHeading">My Certificates<span style="color: rgb(69, 190, 241);">.</span></h2>
+    <p class="cert-intro">Choose a category to view</p>
+
+    <div class="cert-tabs">
+      <button class="cert-tab" data-key="technical"><span class="cert-tab-icon">&#128187;</span><strong>Technical</strong></button>  
+      <button class="cert-tab" data-key="professional"><span class="cert-tab-icon">&#127891;</span><strong>Professional &amp; Academic Development</strong></button>
+      <button class="cert-tab" data-key="others"><span class="cert-tab-icon">&#127775;</span><strong>Others</strong></button>
+    </div>
+
+    <p id="cert-status" class="cert-status"></p>
+    <div id="cert-grid"></div>
+  </section>
+
   <script>
-    async function fetchCertificates() {
-    const apiKey = 'AIzaSyBP-lVWOYEMdYIwo15y3pqpI-14-IhIVdc'; 
-    const folderId = '17X7pg83kqop0CY5te-jgRXwPe15nj0sE'; 
-    const url = `https://www.googleapis.com/drive/v3/files?q='${folderId}'+in+parents+and+trashed=false&key=${apiKey}&fields=files(id,name)`;
+    const API_KEY = 'AIzaSyDx7Q2acYqGo4qSELPWQdAF_ELuAzDhqs0';
+    // One Drive folder ID per category (the ID is the last part of the folder's link)
+    const FOLDERS = {
+      professional: '1bY-LCnME3An7bWENv1WOzn0xPBCrgLxQ',
+      technical:    '1xccoQsQh-B0OUISmF68WMrGddsJJXp0Q',
+      others:       '1wUI1lkvs6GZPPraQzZx0Jji4m3_q2Y1C'
+    };
+    const cache = {};   // remembers folders already loaded
 
-    try {
-        const response = await fetch(url);
-        const data = await response.json();
-        const grid = document.getElementById('cert-grid');
+    async function loadCategory(key) {
+      const grid = document.getElementById('cert-grid');
+      const status = document.getElementById('cert-status');
+      grid.innerHTML = '';
+      status.textContent = 'Loading...';
 
-        if (data.error) {
-            console.error("Google API Error:", data.error.message);
-            grid.innerHTML = `<p style="color:red;">Failed to load certificates.</p>`;
-            return; 
+      try {
+        if (!cache[key]) {
+          const url = `https://www.googleapis.com/drive/v3/files?q='${FOLDERS[key]}'+in+parents+and+trashed=false&key=${API_KEY}&fields=files(id,name)&orderBy=name&pageSize=100`;
+          const response = await fetch(url);
+          const data = await response.json();
+          if (data.error) {
+            console.error('Google API Error:', data.error.message);
+            status.textContent = 'Failed to load certificates.';
+            return;
+          }
+          cache[key] = data.files || [];
         }
 
-        if (data.files && data.files.length > 0) {
-            data.files.forEach(file => {
-                const imgUrl = `https://drive.google.com/thumbnail?id=${file.id}&sz=w800`;
-                const card = `
-                    <div class="border p-2 rounded shadow-sm hover:shadow-lg transition-shadow">
-                        <img src="${imgUrl}" alt="${file.name}" class="w-full h-48 object-cover rounded">
-                        <p class="mt-2 text-center text-sm font-semibold truncate px-2">${file.name}</p>
-                    </div>`;
-                grid.innerHTML += card;
-            });
-        } else {
-             grid.innerHTML = `<p>No certificates found.</p>`;
-        }
-    } catch (error) {
-        console.error("Network error:", error);
+        const files = cache[key];
+        status.textContent = files.length ? '' : 'No certificates found in this category yet.';
+
+        files.forEach(file => {
+          const card = document.createElement('a');
+          card.className = 'cert-card';
+          card.href = `https://drive.google.com/file/d/${file.id}/view`;
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+
+          const img = document.createElement('img');
+          img.src = `https://drive.google.com/thumbnail?id=${file.id}&sz=w800`;
+          img.alt = file.name;
+
+          const title = document.createElement('p');
+          title.textContent = file.name.replace(/\.[^/.]+$/, '');
+
+          card.append(img, title);
+          grid.appendChild(card);
+        });
+      } catch (error) {
+        console.error('Network error:', error);
+        status.textContent = 'Network error. Please try again.';
+      }
     }
-}
 
-// Call the function when the page loads
-document.addEventListener("DOMContentLoaded", () => {
-    fetchCertificates();
-});
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('.cert-tab');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          loadCategory(tab.dataset.key);
+        });
+      });
+    });
   </script>
 </body>
 </html>
